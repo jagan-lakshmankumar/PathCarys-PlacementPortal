@@ -23,14 +23,14 @@ It provides the structured interaction between students,institutes,campany recru
 #### Company
 - register and create a company profile.
 - log in only after admin approval.
-- create placement drives (job postings).
+- create placement drives (placement drive can have multiple job positions).
 - view student applications for their drives.
 - shortlist students and update application status.
 
 #### Student
 - register, log in, and update their profile.
 - view approved placement drives.
-- apply for placement drives.
+- apply for placement drives(only one application for one placement drive).
 - view application status and placement history.
 
 ### Technologies used :
