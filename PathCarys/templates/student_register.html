@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>student/register</title>
+</head>
+<body>
+    <h2>Student Registration</h2>
+    <form method="post" action="">
+    <label > Name :</label><br>
+    <input type="text" name="name" required ><br><br>
+    
+    <label >student id</label><br>
+    <input type="text" name="student_id" placeholder="roll no" required><br><br>
+    <label >department :</label>
+    <select name="department" >
+        <option value="CSE">CSE</option>
+        <option value="ECE">ECE</option>
+        <option value="AIDS">AI & DS</option>
+    </select><br><br>
+    <label >Email :</label><br>
+    <input type="email" name="email" required><br><br>
+    <label >password :</label><br>
+    <input type="password" name="password" required><br><br>
+    <label >CGPA :</label><br>
+    <input type="number" name="cgpa"><br><br>
+    <label>passing year</label><br>
+    <input type="month" name="passing_year" required><br><br>
+    <label >skills : </label><br>
+    <label><input type="checkbox" name="skills[]" value="python"> Python</label>
+    <label ><input type="checkbox" name="skills[]" value="cp">C programming</label>
+    <label><input type="checkbox" name="skills[]" value="java"> Java</label>
+    <label><input type="checkbox" name="skills[]" value="sql"> SQL</label>
+    <label ><input type="checkbox" name="skills[]" value="ml">ML</label>
+    <label ><input type="checkbox" name="skills[]" value="dl">DL</label>
+    <label ><input type="checkbox" name="skills[]" value="dsa">DSA</label><br>
+    <label ><input type="checkbox" name="skills[]" value="mad">wed develpoment</label>
+    <label ><input type="checkbox" name="skills[]" value="ds">data science</label>
+    <label ><input type="checkbox" name="skills[]" value="os">OS</label>
+    <label ><input type="checkbox" name="skills[]" value="cybersecuriy">cyber security</label>
+    <label ><input type="checkbox" name="skills[]" value="ai">AI</label>
+    <label ><input type="checkbox" name="skills[]" value="vlsi">VLSI</label>
+    <input type="text" name="skills[]" placeholder="other skills">
+    <br><br>
+    <label >Resume :</label>
+    <input type="url" name="resume" ><br><br>
+
+
+    <button type="submit">Register</button>
+
+
+    </form>
+</body>
+</html>
