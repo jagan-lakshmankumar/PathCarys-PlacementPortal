@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Drive Approvals</h2>
+
+<div class="card shadow-sm p-3">
+
+<table class="table table-bordered align-middle">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Drive Title</th>
+            <th>Details</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for drive in drives %}
+        <tr>
+
+            <td>{{ drive.drive_title }}</td>
+
+            <td>
+                <a href="/admin/drives/{{ drive.drive_id }}" 
+                   class="btn btn-outline-primary btn-sm">
+                    Details
+                </a>
+            </td>
+
+            <td>
+                {% if drive.approval_status == "approved" %}
+                    <span class="badge bg-success">Approved</span>
+                {% elif drive.approval_status == "pending" %}
+                    <span class="badge bg-warning text-dark">Pending</span>
+                {% else %}
+                    <span class="badge bg-danger">Rejected</span>
+                {% endif %}
+            </td>
+
+            <td class="d-flex gap-2">
+
+                {% if drive.approval_status == "pending" %}
+                    <a href="/approve_drive/{{ drive.drive_id }}" 
+                       class="btn btn-sm btn-success">
+                        Approve
+                    </a>
+                {% endif %}
+
+                <a href="/reject_drive/{{ drive.drive_id }}" 
+                   class="btn btn-sm btn-danger">
+                    Reject
+                </a>
+
+            </td>
+
+        </tr>
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

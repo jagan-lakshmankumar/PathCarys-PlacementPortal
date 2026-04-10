@@ -3,21 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>student/login</title>
+    <title>company/login </title>
+         <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
 </head>
 <body>
-    <h2>Student login</h2>
+    <div class="login-wrapper">
+    <div class="login-card">
+    <h2>Student Login </h2>
+   
+    <form method="post" class="form-box">
+        <label >Student id :</label><br>
+        <input type="text" name="student_id" required><br><br>
+        <label >password</label><br>
+        <input type="password" name="password" required ><br><br>
 
-    <form method="post">
-        <label > student id: </label> <br>
-        <input type="text" name="student_id" required > <br><br>
-        <label "> password :</label><br>
-        <input type="password" name="password" required><br><br>
-       
-        <button type="submit">Login</button>
-    </form><br>
+       <button type="submit">Login</button><br><br>
+      
+        <p class="text-center mt-3 mb-0">
+            <small>
+                Don’t have an account? 
+                <a href="/student/register">Register</a>
+            </small>
+        </p>
 
-    <span><a href="/student/register">create account</a></span>
-
+    </div>
+    </div>
 </body>
 </html>

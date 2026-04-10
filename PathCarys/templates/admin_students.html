@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Manage Students</h2>
+
+<div class="card shadow-sm p-3">
+
+<table class="table table-bordered align-middle">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Student ID</th>
+            <th>User ID</th>
+            <th>Details</th>
+            <th>Status</th>
+            <th>Update</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for student in students %}
+        <tr>
+
+            <td>{{ student.name }}</td>
+            <td>{{ student.student_id }}</td>
+            <td>{{ student.user_id }}</td>
+            <td>  <a href="/student/details/{{ student.student_id }}" class="fw-semibold text-decoration-none">
+    details</td>
+
+            <td>
+                {% if student.status == "active" %}
+                    <span class="badge bg-success">Active</span>
+                {% elif student.status == "ban" %}
+                    <span class="badge bg-warning text-dark">Banned</span>
+                {% else %}
+                    <span class="badge bg-danger">Blacklisted</span>
+                {% endif %}
+            </td>
+
+            <td>
+                <form method="post" action="/admin/student/{{ student.student_id }}/update" class="d-flex gap-2">
+
+                    <select name="status" class="form-select form-select-sm" style="max-width: 150px;">
+                        <option disabled selected>Change</option>
+                        <option value="active">Activate</option>
+                        <option value="ban">Temporary Ban</option>
+                        <option value="blacklist">Blacklist</option>
+                    </select>
+
+                    <button type="submit" class="btn btn-sm btn-primary">
+                        Update
+                    </button>
+
+                </form>
+            </td>
+
+        </tr>
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

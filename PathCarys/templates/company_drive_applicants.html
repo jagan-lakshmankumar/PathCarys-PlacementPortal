@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<a href="javascript:history.back()" class="btn btn-outline-secondary btn-sm mb-3">
+    ⬅ Back
+</a>
+
+<h2 class="mb-4">Applicants</h2>
+
+<div class="card shadow-sm p-3">
+
+<table class="table table-bordered align-middle">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Student ID</th>
+            <th>Status</th>
+           
+            <th>Update Status</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for app in applications %}
+        <tr>
+
+           
+            <td>
+                <a href="/student/details/{{ app.student_id }}" class="fw-semibold text-decoration-none">
+    {{ app.student_id }}
+</a>
+            </td>
+            <td>
+                {% if app.status == "selected" %}
+                    <span class="badge bg-success">Selected</span>
+                {% elif app.status == "rejected" %}
+                    <span class="badge bg-danger">Rejected</span>
+                {% elif app.status == "shortlisted" %}
+                    <span class="badge bg-warning text-dark">Shortlisted</span>
+                {% else %}
+                    <span class="badge bg-secondary">Applied</span>
+                {% endif %}
+            </td>
+           
+            <td>
+                <form method="post" action="/company/application/{{ app.application_id }}/update" class="d-flex gap-2">
+
+                    <select name="status" class="form-select form-select-sm" style="max-width: 150px;">
+                        <option disabled selected>Change</option>
+                        <option value="shortlisted">Shortlist</option>
+                        <option value="selected">Select</option>
+                        <option value="rejected">Reject</option>
+                    </select>
+
+                    <button type="submit" class="btn btn-sm btn-primary">Update</button>
+
+                </form>
+            </td>
+
+        </tr>
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

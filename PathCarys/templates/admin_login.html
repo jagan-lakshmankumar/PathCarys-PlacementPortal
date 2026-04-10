@@ -4,19 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>admin/login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
 </head>
 <body>
+    <div class="login-wrapper">
+    <div class="login-card">
     <h2>Admin login</h2>
-
-    <form method="post">
+    <div class="container">
+    <form method="post" class="form-box">
         <label > email: </label> <br>
         <input type="text" name="email" required> <br><br>
         <label "> password :</label><br>
         <input type="password" name="password" required><br><br>
        
         <button type="submit">Login</button>
-    </form><br>
+    </form>
+    </div>
 
+    </div>
    
 
 </body>

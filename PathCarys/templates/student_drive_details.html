@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<a href="/student/drives" class="btn btn-outline-secondary btn-sm mb-3">⬅ Back</a>
+
+<div class="card shadow-sm p-4 mb-4">
+
+    <h3 class="mb-3">{{ drive.drive_title }}</h3>
+
+    <p><strong>Description:</strong> {{ drive.drive_description }}</p>
+    <p><strong>Deadline:</strong> {{ drive.application_deadline }}</p>
+
+</div>
+
+
+<h4 class="mb-3">Job Roles</h4>
+
+{% for job in jobs %}
+
+<div class="card shadow-sm p-3 mb-3">
+
+    <h5>{{ job.job_title }}</h5>
+
+    <p><strong>Salary:</strong> {{ job.salary_range }}</p>
+    <p><strong>Location:</strong> {{ job.location }}</p>
+    <p><strong>Skills:</strong> {{ job.skills }}</p>
+
+    <h6 class="mt-3">Eligibility</h6>
+
+    {% for e in eligibility %}
+        {% if e.job_title == job.job_title %}
+            <p>Min CGPA: {{ e.min_cgpa }}</p>
+            <p>Department: {{ e.department }}</p>
+        {% endif %}
+    {% endfor %}
+
+   
+    <div class="mt-3">
+
+    {% if eligible %}
+
+        {% if drive.drive_status == "open" %}
+
+            {% if existing %}
+                <p>
+                    <strong>Status:</strong> {{ existing.status }} <br>
+                    <strong>Applied At:</strong> {{ existing.applied_at }}
+                </p>
+
+                <form method="post" action="/student/application/{{ drive.drive_id }}" class="d-flex gap-2">
+                    <button class="btn btn-secondary btn-sm" disabled>Applied</button>
+                    <button type="submit" name="status" value="withdrawn" class="btn btn-danger btn-sm">
+                        Withdraw
+                    </button>
+                </form>
+
+            {% else %}
+                <form method="post" action="/student/application/{{ drive.drive_id }}">
+                    <button type="submit" name="status" value="applied" class="btn btn-success btn-sm">
+                        Apply
+                    </button>
+                </form>
+            {% endif %}
+
+        {% elif drive.drive_status == "closed" %}
+            <button class="btn btn-secondary btn-sm" disabled>Closed</button>
+
+        {% elif drive.drive_status == "cancelled" %}
+            <button class="btn btn-danger btn-sm" disabled>Cancelled</button>
+
+        {% endif %}
+
+    {% else %}
+        <p><strong>Status:</strong> Not Eligible</p>
+        <button class="btn btn-secondary btn-sm" disabled>Apply</button>
+    {% endif %}
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<a href="javascript:history.back()" class="btn btn-outline-secondary btn-sm mb-3">
+    ⬅ Back
+</a>
+<h2 class="mb-4">Company Details</h2>
+
+<div class="card shadow-sm p-4 mb-4">
+
+    <h3>{{ company.company_name | title }}</h3>
+
+    <p><strong>Field:</strong> {{ company.field }}</p>
+
+    <p><strong>Description:</strong> {{ company.description }}</p>
+
+    <p><strong>HR Contact:</strong> {{ company.hr_contact }}</p>
+
+    <p>
+        <strong>Website:</strong>
+        <a href="{{ company.website }}" target="_blank">
+            {{ company.website }}
+        </a>
+    </p>
+
+</div>
+
+
+{% endblock %}

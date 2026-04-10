@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Manage Companies</h2>
+
+<div class="card shadow-sm p-3">
+
+<table class="table table-bordered align-middle">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Company</th>
+            <th>details</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for company in companies %}
+        <tr>
+
+            <td>{{ company.company_name }}</td>
+            <td><a href="/admin/company/{{ company.company_id }}">details</a></td>
+
+            <td>
+                {% if company.approval_status == "approved" %}
+                    <span class="badge bg-success">Approved</span>
+                {% elif company.approval_status == "pending" %}
+                    <span class="badge bg-warning text-dark">Pending</span>
+                
+                {% elif company.approval_status == "rejected" %}
+                    <span class="badge bg-danger">Rejected</span>
+                {% endif %}
+            </td>
+
+            <td class="d-flex gap-2">
+
+                {% if company.approval_status == "pending" %}
+                    <a href="/approve_company/{{ company.company_id }}" 
+                       class="btn btn-sm btn-success">
+                        Approve
+                    </a>
+
+                    <a href="/reject_company/{{ company.company_id }}" 
+                       class="btn btn-sm btn-danger">
+                        Reject
+                    </a>
+
+                {% elif company.approval_status == "approved" %}
+                    <a href="/reject_company/{{ company.company_id }}" 
+                       class="btn btn-sm btn-danger">
+                        Reject
+                    </a>
+                {% else %}
+                    <span class="text-muted">No actions</span>
+                {% endif %}
+
+            </td>
+
+        </tr>
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

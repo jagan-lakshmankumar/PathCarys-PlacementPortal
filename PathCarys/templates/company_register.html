@@ -4,10 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>company/register</title>
+         <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
 </head>
 <body>
+    <div class="register-wrapper">
     <h2>Company Registration</h2>
-    <form method="post" action="">
+
+    <form method="post" class="form-box" style="width: 300px;padding: 10px;">
     <label >Company Name :</label><br>
     <input type="text" name="company_name" required ><br><br>
     <label >company id</label><br>
@@ -17,15 +21,15 @@
     <label >password :</label><br>
     <input type="password" name="password" required><br><br>
     <label >field :</label>
-    <select name="department" >
+    <select name="field" >
         <option value="IT">IT</option>
         <option value="ECE">EC</option>
         <option value="AI">AI</option>
         <option value="DS">DS</option>
         <option value="Cyber">Cyber securty</option>
     </select><br><br>
-    <label >description :</label><br>
-    <input type="text" name="email" required><br><br>
+    <label >company description :</label><br>
+    <input type="text" name="description" required><br><br>
     <label >website :</label>
     <input type="url" name="website" ><br><br>
    
@@ -34,5 +38,6 @@
 
     <button type="submit">Register</button>
     </form>
+    </div>
 </body>
 </html>

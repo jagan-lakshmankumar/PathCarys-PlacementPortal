@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Placement Drives</h2>
+
+<div class="row">
+
+{% for drive in drives %}
+
+    <div class="col-12 mb-4">
+        <div class="card shadow-sm p-3 h-100">
+
+            <h5 class="mb-2">{{ drive.drive_title | title }}</h5>
+            <p class="mb-1">
+                <b>drive id:</b> {{ drive.drive_id }}
+            </p>
+
+            <p class="mb-1">
+                <b>Company:</b> 
+                <a href="/student/company/{{ drive.company_id }}" class="text-decoration-none fw-semibold">
+                    {{ drive.company_name | title}}
+                </a>
+            </p>
+           
+            <p class="mb-1">
+                <b>Deadline:</b> {{ drive.application_deadline }}
+            </p>
+
+            <p class="mb-2">
+                <b>Status:</b> {{ drive.drive_status }}
+            </p>
+
+            <div class="mt-auto d-flex justify-content-between">
+                <a href="/student/drives/{{ drive.drive_id }}" 
+                   class="btn btn-primary">
+                    View Details
+                </a>
+                {% if drive.applied %}
+                    <button class="btn btn-success btn-sm" disabled>
+                        Applied
+                    </button>
+               
+                {% endif %}
+                
+            </div>
+
+        </div>
+    </div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

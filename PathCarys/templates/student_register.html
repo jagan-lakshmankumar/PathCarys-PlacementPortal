@@ -3,11 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>student/register</title>
+    <title>student/register   </title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  
 </head>
 <body>
+    <div class="register-wrapper" >
     <h2>Student Registration</h2>
-    <form method="post" action="">
+   
+    <form method="post" action=""  >
     <label > Name :</label><br>
     <input type="text" name="name" required ><br><br>
     
@@ -24,10 +28,11 @@
     <label >password :</label><br>
     <input type="password" name="password" required><br><br>
     <label >CGPA :</label><br>
-    <input type="number" name="cgpa"><br><br>
+    <input type="number" step="0.01" name="cgpa"><br><br>
     <label>passing year</label><br>
     <input type="month" name="passing_year" required><br><br>
     <label >skills : </label><br>
+    
     <label><input type="checkbox" name="skills[]" value="python"> Python</label>
     <label ><input type="checkbox" name="skills[]" value="cp">C programming</label>
     <label><input type="checkbox" name="skills[]" value="java"> Java</label>
@@ -42,6 +47,7 @@
     <label ><input type="checkbox" name="skills[]" value="ai">AI</label>
     <label ><input type="checkbox" name="skills[]" value="vlsi">VLSI</label>
     <input type="text" name="skills[]" placeholder="other skills">
+    
     <br><br>
     <label >Resume :</label>
     <input type="url" name="resume" ><br><br>
@@ -51,5 +57,7 @@
 
 
     </form>
+    </div>
+
 </body>
 </html>

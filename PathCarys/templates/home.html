@@ -2,26 +2,84 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PathCarys</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body >
-    
-        <div style="height: 5%; border-top:5%;border-color: black;padding: 3px;background-color: rgb(179, 236, 217);">
-            <h3>PathCarys</h3>
-            <h3 style="text-align: center; color: rgb(3, 172, 45);"> Home page</h3>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-dark px-4">
+    <span class="navbar-brand mb-0 h1">PathCarys 
+     <h6>Placement Portal</h6></span>
+</nav>
+
+
+<div class="container text-center mt-5">
+
+    <h1 class="display-5 fw-bold">Welcome to PathCarys 🚀</h1>
+    <p class="text-muted mt-3">
+        A smart placement portal connecting Students, Companies, and Admins.
+    </p>
+
+    <div class="mt-4 d-flex justify-content-center gap-3">
+
+        <a href="/student/login" class="btn btn-primary btn-lg">
+            🎓 Student
+        </a>
+
+        <a href="/company/login" class="btn btn-success btn-lg">
+            🏢 Company
+        </a>
+
+        <a href="/admin/login" class="btn btn-dark btn-lg">
+            🛡 Admin
+        </a>
+
+    </div>
+
+</div>
+
+<!-- 🔹 FEATURES SECTION -->
+<div class="container mt-5">
+
+    <div class="row text-center">
+
+        <div class="col-md-4 mb-4">
+            <div class="card p-4 shadow-sm">
+                <h5>For Students</h5>
+                <p class="text-muted">
+                    Explore drives, apply easily, and track your application status.
+                </p>
+            </div>
         </div>
-        <div>
-            <ul >
-            <a href = "/student/login" ><button >student</button></a><br><br>
-            <a href = "/company/login"><button>company</button></a><br><br>
-            <a href = "/admin/login"><button>admin</button></a>
-            </ul>
+
+        <div class="col-md-4 mb-4">
+            <div class="card p-4 shadow-sm">
+                <h5>For Companies</h5>
+                <p class="text-muted">
+                    Create placement drives and manage applicants efficiently.
+                </p>
+            </div>
         </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card p-4 shadow-sm">
+                <h5>For Admin</h5>
+                <p class="text-muted">
+                    Approve drives and ensure a smooth placement process.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- 🔹 FOOTER -->
+<footer class="text-center mt-5 mb-3 text-muted">
    
+</footer>
+
 </body>
 </html>
-
-
-
- <!-- style="text-align: left;color: rgb(4, 151, 151);padding: 2%;margin: 5px;font-size:30px; >

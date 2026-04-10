@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Company Dashboard</h2>
+
+<div class="row">
+
+    <div class="col-md-6 mb-4">
+        <div class="card p-3 shadow-sm text-center">
+            <h5>Total Drives</h5>
+            <h3>{{ total_drives }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card p-3 shadow-sm text-center">
+            <h5>Active Drives</h5>
+            <h3>{{ active_drives }}</h3>
+        </div>
+    </div>
+
+    
+
+</div>
+
+{% if notifications %}
+<div class="card shadow-sm p-3 mt-4">
+
+    <h5 class="mb-3"> Notifications</h5>
+
+    {% for d in notifications %}
+
+        <div class="border rounded p-2 mb-2">
+
+            <strong>{{ d.drive_title | title}}</strong><br>
+
+            Approval:
+            {% if d.approval_status == "approved" %}
+                <span class="badge bg-success">Approved</span>
+            {% elif d.approval_status == "rejected" %}
+                <span class="badge bg-danger">Rejected</span>
+            {% endif %}
+
+            <br>
+            
+            Status:
+            {% if d.drive_status == "open" %}
+                <span class="badge bg-success">Open</span>
+            {% elif d.drive_status == "closed" %}
+                <span class="badge bg-secondary">Closed</span>
+            {% elif d.drive_status == "cancelled" %}
+                <span class="badge bg-danger">Cancelled</span>
+            {% endif %}
+
+        </div>
+
+    {% endfor %}
+
+</div>
+{% endif %}
+
+{% endblock %}

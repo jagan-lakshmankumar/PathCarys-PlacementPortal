@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">My Applications</h2>
+
+<div class="row">
+
+{% for app in applications %}
+
+    <div class="col-12 mb-4">
+        <div class="card shadow-sm p-3">
+
+            <h5 class="mb-2">{{ app.title | title }}</h5>
+
+            <p class="mb-1">
+                <b>Job Role:</b> {{ app.job_title  | title}}
+            </p>
+
+            <p class="mb-1">
+                <b>Applied At:</b> {{ app.applied_at }}
+            </p>
+
+            <p class="mb-2">
+                <b>Status:</b>
+
+                {% if app.status == "selected" %}
+                    <span class="badge bg-success">Selected</span>
+                {% elif app.status == "rejected" %}
+                    <span class="badge bg-danger">Rejected</span>
+                 {% elif app.status == "shortlisted" %}
+                    <span class="badge bg-warning text-dark">Shortlisted</span>
+
+                {% else %}
+                    <span class="badge bg-secondary">Applied</span>
+                {% endif %}
+
+            </p>
+
+        </div>
+    </div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

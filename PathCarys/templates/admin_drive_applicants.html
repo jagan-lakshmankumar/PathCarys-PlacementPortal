@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Applicants</h2>
+
+<div class="card shadow-sm p-3">
+
+<table class="table table-bordered align-middle">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Student ID</th>
+            <th>Status</th>
+            <th>Applied At</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for app in applications %}
+        <tr>
+
+            <td>{{ app.student_id }}</td>
+
+            <td>
+                {% if app.status == "selected" %}
+                    <span class="badge bg-success">Selected</span>
+                {% elif app.status == "rejected" %}
+                    <span class="badge bg-danger">Rejected</span>
+                {% elif app.status == "shortlisted" %}
+                    <span class="badge bg-warning text-dark">Shortlisted</span>
+                {% else %}
+                    <span class="badge bg-secondary">Applied</span>
+                {% endif %}
+            </td>
+
+            <td>{{ app.applied_at }}</td>
+
+        </tr>
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

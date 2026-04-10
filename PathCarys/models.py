@@ -13,7 +13,7 @@ class Role(db.Model) :
     
 class User(db.Model) :
     user_id = db.Column(db.Integer, primary_key=True)
-    email = db.Column(db.String(40), unique=True, nullable=False)
+    email = db.Column(db.String(), unique=True, nullable=False)
     password = db.Column(db.String(40), nullable=False)
     role_id = db.Column(db.Integer, db.ForeignKey('role.role_id'))
     account_status = db.Column(db.String(20), default="active")
@@ -22,41 +22,42 @@ class Student(db.Model) :
     student_id = db.Column(db.String(20), primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey('user.user_id'), unique=True)
     name = db.Column(db.String(40), nullable=False)
-    department = db.Column(db.String(20))
+    department = db.Column(db.String(30))
     cgpa = db.Column(db.Float)
     passing_year = db.Column(db.Integer)
-    skills = db.Column(db.String(200))
-    resume = db.Column(db.String(50))
+    skills = db.Column(db.String())
+    resume = db.Column(db.String())
 
 class Company(db.Model):
     company_id = db.Column(db.String(20), primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey('user.user_id'), unique=True)
-    company_name = db.Column(db.String(20))
-    description = db.Column(db.String(200))
+    company_name = db.Column(db.String(40))
+    description = db.Column(db.String())
     field = db.Column(db.String(20))
-    website = db.Column(db.String(50))
-    hr_contact = db.Column(db.String(40))
+    website = db.Column(db.String())
+    hr_contact = db.Column(db.String())
     approval_status = db.Column(db.String(20), default="pending")
 
 class PlacementDrive(db.Model):
     drive_id = db.Column(db.Integer, primary_key=True)
     company_id = db.Column(db.Integer, db.ForeignKey('company.company_id'))
-    drive_title = db.Column(db.String(100))
-    application_deadline = db.Column(db.DateTime)
-    drive_status = db.Column(db.String(20))
-    approval_status = db.Column(db.String(20) ,default="upcoming")
+    drive_title = db.Column(db.String(40))
+    drive_description = db.Column(db.String())
+    application_deadline = db.Column(db.Date)
+    drive_status = db.Column(db.String(20) , default= "upcoming")
+    approval_status = db.Column(db.String(20) ,default="pending")
 
 class JobPosition(db.Model):
     drive_id = db.Column(db.Integer, db.ForeignKey('placement_drive.drive_id'), primary_key=True)
-    job_title = db.Column(db.String(20), primary_key=True)
-    job_description = db.Column(db.String(200))
+    job_title = db.Column(db.String(30), primary_key=True)
+    job_description = db.Column(db.String())
     salary_range = db.Column(db.String(30))
-    location = db.Column(db.String(30))
-    skills = db.Column(db.String(200)) 
+    location = db.Column(db.String())
+    skills = db.Column(db.String()) 
 
 class JobEligibility(db.Model):
     drive_id = db.Column(db.Integer, primary_key=True)
-    job_title = db.Column(db.String(100), primary_key=True)
+    job_title = db.Column(db.String(30), primary_key=True)
     department = db.Column(db.String(50), primary_key=True)
     min_cgpa = db.Column(db.Float)
 
@@ -84,8 +85,8 @@ class Placement(db.Model):
     app_id = db.Column(db.Integer, db.ForeignKey('application.application_id'))
     job_title = db.Column(db.String(100))  
     final_salary = db.Column(db.Float)
-    location = db.Column(db.String(100))
-    join_date = db.Column(db.String(50))
+    location = db.Column(db.String())
+    join_date = db.Column(db.Date)
 
 
 

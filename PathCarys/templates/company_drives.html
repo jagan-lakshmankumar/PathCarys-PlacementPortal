@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">My Drives</h2>
+
+<div class="row">
+
+{% for drive in drives %}
+
+    <div class="col-12 mb-4">
+        <div class="card shadow-sm p-3">
+
+            <h5 class="mb-2">{{ drive.drive_title | title }}</h5>
+
+            <p class="mb-1">
+                <strong>Deadline:</strong> {{ drive.application_deadline }}
+            </p>
+
+            <p class="mb-1">
+                <strong>Approval Status:</strong> 
+
+                {% if drive.approval_status == "approved" %}
+                    <span class="badge bg-success">Approved</span>
+                {% elif drive.approval_status == "pending" %}
+                    <span class="badge bg-warning text-dark">Pending</span>
+                {% else %}
+                    <span class="badge bg-danger">Rejected</span>
+                {% endif %}
+
+            </p>
+
+            <p class="mb-2">
+                <strong>Drive Status:</strong> 
+
+                {% if drive.drive_status == "open" %}
+                    <span class="badge bg-primary">Open</span>
+                {% else %}
+                    <span class="badge bg-secondary">Closed</span>
+                {% endif %}
+
+            </p>
+
+            <div class="mt-2">
+                <a href="/drive/{{ drive.drive_id }}" 
+                   class="btn btn-outline-primary btn-sm">
+                    Manage Drive
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

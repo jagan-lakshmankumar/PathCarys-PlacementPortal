@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<a href="/company/drives" class="btn btn-outline-secondary btn-sm mb-3">⬅ Back</a>
+
+
+<div class="card shadow-sm p-4 mb-4">
+
+    <h3 class="mb-3">{{ drive.drive_title | title }}</h3>
+
+    <p><strong>Description:</strong> {{ drive.drive_description }}</p>
+    <p><strong>Deadline:</strong> {{ drive.application_deadline }}</p>
+
+    <p>
+        <strong>Status:</strong> 
+        {% if drive.drive_status == "open" %}
+            <span class="badge bg-primary">Open</span>
+        {% elif drive.drive_status == "closed" %}
+            <span class="badge bg-secondary">Closed</span>
+        {% elif drive.drive_status == "cancelled" %}
+            <span class="badge bg-danger">Cancelled</span>
+        
+        {% endif %}
+    </p>
+
+    <p>
+        <strong>Approval:</strong> 
+        {% if drive.approval_status == "approved" %}
+            <span class="badge bg-success">Approved</span>
+        {% elif drive.approval_status == "pending" %}
+            <span class="badge bg-warning text-dark">Pending</span>
+        {% else %}
+            <span class="badge bg-danger">Rejected</span>
+        {% endif %}
+    </p>
+
+</div>
+
+
+<h4 class="mb-3">Job Roles</h4>
+
+{% for job in jobs %}
+
+<div class="card shadow-sm p-3 mb-3">
+
+    <h5>{{ job.job_title }}</h5>
+
+    <p><strong>Salary:</strong> {{ job.salary_range }}</p>
+    <p><strong>Location:</strong> {{ job.location }}</p>
+    <p><strong>Skills:</strong> {{ job.skills }}</p>
+
+    <h6 class="mt-3">Eligibility</h6>
+
+    {% for e in eligibility %}
+        {% if e.job_title == job.job_title %}
+            <p>Min CGPA: {{ e.min_cgpa }}</p>
+            <p>Department: {{ e.department }}</p>
+        {% endif %}
+    {% endfor %}
+
+
+
+{% endfor %}
+ <a href="/company/drives/{{ drive.drive_id }}/applicants" 
+       class="btn btn-primary">
+        View Applicants
+    </a>
+
+</div>
+
+{% endblock %}
