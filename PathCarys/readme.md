@@ -3,7 +3,7 @@ It is a web based portal that connects students,companies and the placement cell
 Actors : student , company , admin
 Technology used : Flask , SQLite , HTMl ,CSS
 
-
+ 
 # To Run :
 pip install flask flask_sqlalchemy
 python app.py
