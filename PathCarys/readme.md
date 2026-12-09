@@ -4,14 +4,18 @@ Actors : student , company , admin
 Technology used : Flask , SQLite , HTMl ,CSS
 
  
-# To Run :
+### To Run :
+
+```powershell
 pip install flask flask_sqlalchemy
 python app.py
+```
 
 Then - In browser : <br>
 http://127.0.01:5000/
 
-# Credintials :
+
+### Credintials :
 Admin -
 email    : admin@pathcarys.com
 password : qwer
