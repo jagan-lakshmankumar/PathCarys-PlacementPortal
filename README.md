@@ -1,4 +1,5 @@
 # PathCarys-PlacementPortal
+### A Placement Portal for the Insituitions
 A centralized placement portal designed for institutes to manage student placement drives through a web interface.</br>
 It provides the structured interaction between students,institutes,campany recruters while placement drive processes. 
 #### This is the project of MAD-1 (MADI-cs2003)
